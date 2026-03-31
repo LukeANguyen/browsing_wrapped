@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -37,10 +36,7 @@
             padding-bottom: 4rem;
         }
 
-        .wrap {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
+        .wrap { max-width: 1180px; margin: 0 auto; }
 
         header.hero {
             margin-bottom: 2rem;
@@ -48,146 +44,15 @@
             border-radius: 20px;
             background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(255, 107, 157, 0.12));
             border: 1px solid var(--card-border);
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             position: relative;
             overflow: hidden;
         }
 
-        header.hero::before {
-            content: "";
-            position: absolute;
-            inset: -40% 55% auto -20%;
-            height: 200%;
-            background: radial-gradient(circle, var(--glow), transparent 65%);
-            pointer-events: none;
-        }
-
         .hero-inner { position: relative; z-index: 1; }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 0.75rem;
-        }
+        h1 { margin: 0 0 0.35rem; font-size: clamp(1.85rem, 4vw, 2.75rem); font-weight: 700; }
 
-        .badge span.dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            box-shadow: 0 0 12px var(--glow);
-        }
-
-        h1 {
-            margin: 0 0 0.35rem;
-            font-size: clamp(1.85rem, 4vw, 2.75rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-        }
-
-        .subtitle {
-            margin: 0;
-            color: var(--muted);
-            font-size: 1.05rem;
-            font-weight: 400;
-            max-width: 42ch;
-            line-height: 1.5;
-        }
-
-        .alert {
-            margin-top: 1.25rem;
-            padding: 1rem 1.1rem;
-            border-radius: 12px;
-            background: rgba(255, 80, 80, 0.12);
-            border: 1px solid rgba(255, 120, 120, 0.28);
-            color: #ffc9c9;
-            font-size: 0.95rem;
-        }
-
-        .kpis {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0 1.5rem;
-        }
-
-        .kpi {
-            padding: 1.15rem 1.25rem;
-            border-radius: 16px;
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(12px);
-        }
-
-        .kpi .label {
-            font-size: 0.8rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.35rem;
-        }
-
-        .kpi .value {
-            font-size: 1.55rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-
-        .highlights {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .hl-card {
-            padding: 1.35rem 1.4rem;
-            border-radius: 18px;
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
-        }
-
-        .hl-card h2 {
-            margin: 0 0 0.65rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-        }
-
-        .hl-card .query {
-            font-size: 1.2rem;
-            font-weight: 600;
-            line-height: 1.35;
-            word-break: break-word;
-            background: linear-gradient(90deg, #fff, #e8deff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hl-card .when {
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        .hl-card.empty .query {
-            color: var(--muted);
-            background: none;
-            -webkit-background-clip: unset;
-            background-clip: unset;
-            font-weight: 500;
-        }
+        .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 42ch; line-height: 1.5; }
 
         .charts {
             display: grid;
@@ -196,326 +61,66 @@
         }
 
         @media (min-width: 900px) {
-            .charts {
-                grid-template-columns: 1fr 1fr;
-            }
-            .charts .chart-card.span-2 {
-                grid-column: span 2;
-            }
+            .charts { grid-template-columns: 1fr 1fr; }
+            .span-2 { grid-column: span 2; }
         }
 
         .chart-card {
-            padding: 1.35rem 1.35rem 1.5rem;
+            padding: 1.35rem;
             border-radius: 18px;
             background: var(--card);
             border: 1px solid var(--card-border);
             backdrop-filter: blur(12px);
         }
 
-        .chart-card h3 {
-            margin: 0 0 1rem;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-
-        .chart-card p.hint {
-            margin: -0.5rem 0 1rem;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        .chart-box {
-            position: relative;
-            height: 320px;
-        }
-
-        .chart-box.tall { height: 340px; }
-        .chart-box.short { height: 300px; }
-
-        footer {
-            margin-top: 2.5rem;
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        footer a {
-            color: #c4b8e8;
-=======
-<html lang = "en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Browsing Wrapped </title>
-    <script src = "https://cdn.jsdelivr.net/npm/chart.js"> </script> 
-    <style>
-        body { font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; padding: 2rem; background-color: #ffffff; }
-        .chart-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        canvas {
-            width: 100%;
-        }
-        .cards-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .card {
-            background: #f4f4f4;
-            border-radius: 1rem;
-            padding: 2rem;
-            width: 90%;
-            max-width: 500px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .card h3 {
-            margin-bottom: 1rem;
-            color: #333;
-        }
-
-        .card .query {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #222;
-            margin-bottom: 0.5rem;
-        }
-
-        .card .date {
-            font-size: 0.95rem;
-           color: #666;
->>>>>>> abbd31e23dca2a1daf9cf373ad0fef4fa6fb76bf
-        }
+        .chart-box { position: relative; height: 320px; }
     </style>
 </head>
 <body>
-<<<<<<< HEAD
     <div class="wrap">
         <header class="hero">
             <div class="hero-inner">
-                <div class="badge"><span class="dot" aria-hidden="true"></span> Local · Chrome history</div>
                 <h1>Browsing Wrapped {{ year }}</h1>
-                <p class="subtitle">Your Google searches, favorite sites, and how the year unfolded in the address bar.</p>
-                {% if not ok and error %}
-                <div class="alert" role="alert">{{ error }}</div>
-                {% endif %}
+                <p class="subtitle">Your year in search, visualized locally.</p>
             </div>
         </header>
 
-        {% if ok %}
-        <section class="kpis" aria-label="Summary stats">
-            <div class="kpi">
-                <div class="label">Google search visits in {{ year }}</div>
-                <div class="value">{{ "{:,}".format(stats.google_visit_events_ytd) }}</div>
-            </div>
-            <div class="kpi">
-                <div class="label">Unique queries</div>
-                <div class="value">{{ "{:,}".format(stats.unique_queries) }}</div>
-            </div>
-            <div class="kpi">
-                <div class="label">History rows (search URLs)</div>
-                <div class="value">{{ "{:,}".format(stats.url_rows_with_search) }}</div>
-            </div>
-        </section>
-
-        <section class="highlights" aria-label="First and last search">
-            <article class="hl-card {% if not first_search.query %}empty{% endif %}">
-                <h2>First Google search of {{ year }}</h2>
-                {% if first_search.query %}
-                <div class="query">{{ first_search.query }}</div>
-                <div class="when">{{ first_search.display }}</div>
-                {% else %}
-                <div class="query">No recorded Google searches in {{ year }} yet.</div>
-                {% endif %}
-            </article>
-            <article class="hl-card {% if not last_search.query %}empty{% endif %}">
-                <h2>Latest Google search (in {{ year }})</h2>
-                {% if last_search.query %}
-                <div class="query">{{ last_search.query }}</div>
-                <div class="when">{{ last_search.display }}</div>
-                {% else %}
-                <div class="query">No recorded Google searches in {{ year }} yet.</div>
-                {% endif %}
-            </article>
-        </section>
-
-        <section class="charts" aria-label="Charts">
+        <section class="charts">
             <div class="chart-card span-2">
-                <h3>Google searches per month ({{ year }})</h3>
-                <p class="hint">Each bar is how many individual search visits Chrome stored for that month.</p>
-                <div class="chart-box"><canvas id="chartMonths" aria-label="Monthly searches chart"></canvas></div>
-            </div>
-            <div class="chart-card">
-                <h3>Top 10 search queries</h3>
-                <p class="hint">Most repeated terms across your Google URLs (all time in this profile).</p>
-                <div class="chart-box short"><canvas id="chartQueries" aria-label="Top queries chart"></canvas></div>
-            </div>
-            <div class="chart-card">
-                <h3>Most visited sites</h3>
-                <p class="hint">Domains weighted by Chrome&rsquo;s visit counts on each URL.</p>
-                <div class="chart-box short"><canvas id="chartDomains" aria-label="Top domains chart"></canvas></div>
+                <h3>Top Search Queries</h3>
+                <div class="chart-box">
+                    <canvas id="chartQueries"></canvas>
+                </div>
             </div>
         </section>
-        {% endif %}
-
-        <footer>
-            Runs locally only. Quit Chrome briefly if the history file is locked.
-        </footer>
     </div>
 
-    {% if ok %}
-=======
-    <h1> Your Top 10 Google Searches... </h1>
-     <div class="chart-container">
-        <canvas id="chart" aria-label="Bar chart of top searches"></canvas>
-    </div>
-
-    <div class="cards-container">
-        <h2>Your First and Last Google Searches of the Year</h2>
-
-        <div class="card">
-            <h3>First Search</h3>
-            <p class="query">{{ first_query }}</p>
-            <p class="date">{{ first_time }}</p>
-        </div>
-
-        <div class="card">
-            <h3>Last Search</h3>
-            <p class="query">{{ last_query }}</p>
-            <p class="date">{{ last_time }}</p>
-        </div>
-    </div>
-
->>>>>>> abbd31e23dca2a1daf9cf373ad0fef4fa6fb76bf
     <script>
-        Chart.defaults.color = "#9d96b0";
-        Chart.defaults.borderColor = "rgba(255,255,255,0.06)";
-        Chart.defaults.font.family = "'Outfit', system-ui, sans-serif";
-
-        const monthLabels = {{ month_labels | tojson }};
-        const monthData = {{ month_counts | tojson }};
-
         const queryLabels = {{ labels | tojson }};
         const queryData = {{ counts | tojson }};
 
-        const domainLabels = {{ domain_labels | tojson }};
-        const domainData = {{ domain_counts | tojson }};
-
-        const pad = (v) => (v + 14) % 360;
-
-        const gradientBar = (ctx, c1, c2) => {
-            const g = ctx.createLinearGradient(0, 0, 0, 280);
-            g.addColorStop(0, c1);
-            g.addColorStop(1, c2);
-            return g;
-        };
-
-        const noDataMsg = (canvasId, text) => {
-            const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
-            const box = canvas.closest(".chart-box");
-            if (box) {
-                canvas.remove();
-                const p = document.createElement("p");
-                p.className = "hint";
-                p.style.margin = "2rem 0 0";
-                p.textContent = text;
-                box.appendChild(p);
-            }
-        };
-
-        new Chart(document.getElementById("chartMonths"), {
+        new Chart(document.getElementById("chartQueries"), {
             type: "bar",
+            indexAxis: "y",
             data: {
-                labels: monthLabels,
+                labels: queryLabels,
                 datasets: [{
-                    label: "Visits",
-                    data: monthData,
-                    borderRadius: 10,
-                    borderSkipped: false,
-                    backgroundColor: (c) => gradientBar(c.chart.ctx, "rgba(124,92,255,0.85)", "rgba(255,107,157,0.45)"),
-                }],
+                    label: "Search Count",
+                    data: queryData,
+                    backgroundColor: "rgba(124, 92, 255, 0.8)",
+                    borderRadius: 8
+                }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                },
+                plugins: { legend: { display: false } },
                 scales: {
-                    x: { grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { precision: 0 } },
-                },
-            },
+                    x: { ticks: { color: "#9d96b0" } },
+                    y: { ticks: { color: "#9d96b0" } }
+                }
+            }
         });
-
-        if (queryLabels.length && queryData.length) {
-            new Chart(document.getElementById("chartQueries"), {
-                type: "bar",
-                indexAxis: "y",
-                data: {
-                    labels: queryLabels,
-                    datasets: [{
-                        label: "Count",
-                        data: queryData,
-                        borderRadius: 8,
-                        borderSkipped: false,
-                        backgroundColor: queryData.map((_, i) => `hsla(${pad(i * 47)}, 78%, 62%, 0.85)`),
-                    }],
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                    },
-                    scales: {
-                        x: { beginAtZero: true, ticks: { precision: 0 } },
-                        y: { grid: { display: false } },
-                    },
-                },
-            });
-        } else {
-            noDataMsg("chartQueries", "No Google search URLs found in this profile’s history.");
-        }
-
-        if (domainLabels.length && domainData.length) {
-            const domainColors = domainLabels.map((_, i) => `hsla(${pad(i * 53)}, 70%, 58%, 0.9)`);
-            new Chart(document.getElementById("chartDomains"), {
-                type: "doughnut",
-                data: {
-                    labels: domainLabels,
-                    datasets: [{
-                        data: domainData,
-                        backgroundColor: domainColors,
-                        borderWidth: 2,
-                        borderColor: "#151221",
-                        hoverOffset: 8,
-                    }],
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: "58%",
-                    plugins: {
-                        legend: {
-                            position: "right",
-                            labels: { boxWidth: 12, padding: 10, font: { size: 11 } },
-                        },
-                    },
-                },
-            });
-        } else {
-            noDataMsg("chartDomains", "No eligible website visits to chart yet.");
-        }
     </script>
-    {% endif %}
 </body>
 </html>
