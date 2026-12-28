@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Browsing Wrapped</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="js/parser.js" defer></script>
+    <script src="js/sqlite-loader.js" defer></script>
+    <script src="js/share-card.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="badge"><span class="dot" aria-hidden="true"></span> <span id="heroBadgeText">100% client-side · Nothing leaves your device</span></div>
+                    <h1 id="heroTitle">Browsing Wrapped</h1>
+                    <p class="subtitle">Your searches, favorite sites, peak hours, and how the year unfolded in the address bar — parsed privately right inside your browser.</p>
+                </div>
+                <div class="hero-actions" id="heroActions" hidden>
+                    <button type="button" class="btn primary" id="btnShareCard">Download Share Card (PNG)</button>
+                    <button type="button" class="btn ghost" id="btnReset">Reset / Load new file</button>
+                </div>
+            </div>
+            <div id="statusBox" hidden></div>
+        </header>
+
+        <section class="import-panel" id="importPanel" aria-label="Import browsing history">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop browsing history files or click to select">
+                <div class="dropzone-icon" aria-hidden="true">📊</div>
+                <h2>Drop your browsing history here</h2>
+                <p>Supports <strong>Google Takeout</strong> (<code>History.json</code>, <code>BrowserHistory.json</code>, <code>MyActivity.json</code>) for a full year, or local SQLite files (Chrome/Edge/Brave <code>History</code>, Firefox <code>places.sqlite</code>, Safari <code>History.db</code>). You can drop multiple files at once.</p>
+                <div class="dropzone-actions">
+                    <button type="button" class="btn primary" id="btnChooseFiles">Choose file(s)</button>
+                    <button type="button" class="btn" id="btnDemo">Try sample data</button>
+                </div>
+                <span class="privacy-pill">Zero uploads · Zero backend · Works offline after load</span>
+                <input type="file" id="fileInput" multiple hidden />
+            </div>
+
+            <aside class="guide-card">
+                <h3>How to get a full-year Wrapped (Google Takeout)</h3>
+                <ol class="guide-steps">
+                    <li>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">takeout.google.com</a> and click <strong>Deselect all</strong>.</li>
+                    <li>Check <strong>Chrome</strong> (and optionally <strong>My Activity → Search</strong> for extra Google Search coverage).</li>
+                    <li>Export &amp; unzip the download, then drop <code>History.json</code> / <code>BrowserHistory.json</code> and/or <code>MyActivity.json</code> here.</li>
+                </ol>
+                <div class="guide-paths">
+                    <strong>Quick ~90-day local option:</strong><br />
+                    Local Chrome History files only keep ~90 days (Chrome auto-prunes older rows). To try it anyway, copy the file:<br />
+                    • Windows: <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default\History</code><br />
+                    • macOS: <code>~/Library/Application Support/Google/Chrome/Default/History</code><br />
+                    • Linux: <code>~/.config/google-chrome/Default/History</code><br />
+                    Note: If you use a custom Chrome Sync passphrase, Takeout won't include readable Chrome history.
+                </div>
+            </aside>
+        </section>
+
+        <main id="dashboard" hidden>
+            <div class="toolbar">
+                <div class="source-summary" id="sourceSummary"></div>
+                <div class="toolbar-group">
+                    <label for="yearSelect" class="source-summary">Period</label>
+                    <select id="yearSelect" class="select" aria-label="Select year"></select>
+                    <button type="button" class="btn small" id="btnAddMore">+ Add file</button>
+                </div>
+            </div>
+
+            <section class="kpis" aria-label="Summary stats">
+                <div class="kpi">
+                    <div class="label">Total visits</div>
+                    <div class="value" id="kpiTotalVisits">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="label" id="kpiSearchLabel">Search visits</div>
+                    <div class="value" id="kpiSearchVisits">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="label">Unique queries</div>
+                    <div class="value" id="kpiUniqueQueries">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="label">Unique sites</div>
+                    <div class="value" id="kpiUniqueDomains">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="label">Active days</div>
+                    <div class="value" id="kpiActiveDays">0</div>
+                </div>
+            </section>
+
+            <section class="highlights" aria-label="Highlights">
+                <article class="hl-card" id="cardFirst">
+                    <h2 id="firstTitle">First search</h2>
+                    <div class="query" id="firstQuery">—</div>
+                    <div class="when" id="firstWhen"></div>
+                </article>
+                <article class="hl-card" id="cardLast">
+                    <h2 id="lastTitle">Latest search</h2>
+                    <div class="query" id="lastQuery">—</div>
+                    <div class="when" id="lastWhen"></div>
+                </article>
+                <article class="hl-card" id="cardPeak">
+                    <h2>Busiest day</h2>
+                    <div class="query" id="peakSummary">—</div>
+                    <div class="when" id="peakWhen"></div>
+                </article>
+            </section>
+
+            <section class="charts" aria-label="Charts">
+                <div class="chart-card span-2">
+                    <div class="chart-header">
+                        <div>
+                            <h3 id="monthChartTitle">Searches per month</h3>
+                            <p class="hint" id="monthChartHint">Individual search visits bucketed in your local timezone.</p>
+                        </div>
+                        <div class="segmented" role="group" aria-label="Monthly chart metric">
+                            <button type="button" id="btnMetricSearches" class="active">Searches</button>
+                            <button type="button" id="btnMetricVisits">All visits</button>
+                        </div>
+                    </div>
+                    <div class="chart-box" id="boxMonths"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Top 10 search queries</h3>
+                    <p class="hint">Counted from individual search visits within the selected period.</p>
+                    <div class="chart-box short" id="boxQueries"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Most visited sites</h3>
+                    <p class="hint">Domains weighted by visits within the selected period.</p>
+                    <div class="chart-box short" id="boxDomains"></div>
+                </div>
+
+                <div class="chart-card span-2">
+                    <h3>Activity by hour of day</h3>
+                    <p class="hint">When you browse the most (local timezone).</p>
+                    <div class="chart-box short" id="boxHours"></div>
+                </div>
+            </section>
+
+            <section class="filter-panel" aria-label="Privacy filters">
+                <h3>Hide terms or sites before sharing</h3>
+                <p>Exclude specific queries or domains from the charts and your downloadable PNG share card.</p>
+                <div class="filter-row">
+                    <input type="text" id="inputHideQuery" placeholder="Exact search query to hide…" aria-label="Search query to hide" />
+                    <button type="button" class="btn small" id="btnHideQuery">Hide query</button>
+                    <input type="text" id="inputHideDomain" placeholder="Domain to hide (e.g. github.com)" aria-label="Domain to hide" />
+                    <button type="button" class="btn small" id="btnHideDomain">Hide site</button>
+                </div>
+                <div class="chips" id="filterChips"></div>
+            </section>
+        </main>
+
+        <footer>
+            100% client-side — your files never leave your browser. Open DevTools → Network to verify zero uploads.<br />
+            MIT License · <a href="https://github.com/LukeANguyen/browsing_wrapped" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </footer>
+    </div>
+</body>
+</html>
